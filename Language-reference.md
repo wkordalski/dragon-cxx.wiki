@@ -103,6 +103,14 @@ enum Foo (int)
 You can miss values. Compiler will use compiletime prefix incrementation operator to generate next value.
 Adding `@Flags` attributte converts enum to flag, (2**k) are used for values.
 
+### Variables
+
+```
+var a = 7
+var b -> int
+var c -> int = 9
+```
+
 ### Functions
 
 ```
