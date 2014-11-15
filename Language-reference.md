@@ -15,6 +15,26 @@
 | `_name`    | is defaultly protected internal  |
 | `__name`   | is defaultly private internal    |
 
+## Atributtes
+
+Every small unit (node in AST) can have an atributte.
+
+It can be applied to definitions.
+```
+@NoReturn
+def loop_forever()
+  loop_forever()
+```
+
+And to statements.
+```
+@OpenMP.Parallel(4)
+for i in 0..n
+  do_sth_with(i)
+```
+
+And to expressions. (How? And in what case?)
+
 ## Global definitions
 
 ### Imports
