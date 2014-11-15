@@ -158,7 +158,8 @@ Functions can use sumbols from parent functions.
 ```
 def a(int x)
   # default action is to put reference (address) into local function
-  # but then we must remember about bad things that may happen after returning such function
+  # but then we must remember about bad things that may happen
+  # after returning such function
   let b(int y) = (x < y)
   b(3)   # if 3 is greater then x
   # but we can implictly make copy of external variables
@@ -204,3 +205,75 @@ def a(int x)
 Should I allow local template definitions?  
 If so, where should be specializations of template concretized? Just after template definition or on demand?
 
+## Statements
+
+Local definition is a statement  
+`use` expression is a statement  
+Exressions are statements
+
+### If-then-else statement
+
+```
+if condition
+  statements
+elif condition
+  statements
+else
+  statements
+
+if condition, statement
+elif condition, statement
+else, statement
+```
+
+### For-loop statement
+
+```
+for int variable in iterable
+  statements
+
+for int variable in iterable, statements
+
+for variable in iterable
+  statements
+
+for variable in iterable, statements
+```
+
+You can add `else` statement after `for` statement. It will run if `for` statement wasn't stopped with `break`.
+
+```
+for i in [1, 3, 5]
+  if (i%2) == 0, break
+else, print "All numbers are odd"
+```
+
+You can also filter for with a condition.
+
+```
+print 'These numbers are even:'
+for i in [1, 2, 3, 4] where (i%2) == 0
+  print i
+```
+
+### Exception statements
+
+The exceptions are raised with `raise` keyword
+
+```
+raise ExceptionName()
+```
+
+Exception is catched with `try` statement
+
+```
+try
+  statements
+except Reference[Exception1] v
+  statements
+finally
+  # statements that are executed even if try fail
+  # or even if the exception wasn't caught
+```
+
+## Expressions
