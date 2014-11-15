@@ -276,6 +276,33 @@ finally
   # or even if the exception wasn't caught
 ```
 
+### Debugging statements
+
+Asserts - stopping program on condition to debug
+
+```
+assert condition
+```
+
+Trace - showing infromation about variables
+Gives info about variables value, place in file and logical place in code.
+
+```
+trace var1, var2
+```
+
+This code:
+
+```
+def main()
+  int a = 5
+  trace a
+  return 0
+```
+
+will give output: `trace: a = 5 in file.drg in main
+
+
 ## Expressions
 
 ## Testing and debugging
