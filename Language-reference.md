@@ -300,7 +300,7 @@ def main()
   return 0
 ```
 
-will give output: `trace: a = 5 in file.drg in main
+will give output: `trace: a = 5 in file.drg in main`
 
 
 ## Expressions
