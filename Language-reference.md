@@ -67,6 +67,22 @@ interface IFoo (IBar)
   pass
 ```
 
+### Enumerations
+```
+enum Foo
+  opt1 = val1
+  opt2 = val2
+```
+
+You can also specify base type.
+```
+enum Foo (int)
+  opt1 = 1
+```
+
+You can miss values. Compiler will use compiletime prefix incrementation operator to generate next value.
+Adding `@Flags` attributte converts enum to flag, (2**k) are used for values.
+
 ### Functions
 
 ```
@@ -200,6 +216,10 @@ def a(int x)
   c.prnt()
 ```
 
+### Enums
+
+Enums are defined as in global scope.
+
 ### Templates
 
 Should I allow local template definitions?  
@@ -304,5 +324,60 @@ will give output: `trace: a = 5 in file.drg in main`
 
 
 ## Expressions
+
+### Operators:
+* `not`
+* `and or`
+* `,`
+* `as`
+* `= += -= *= /= %= &= |= ^= ~= <<= >>= >>>= <<<= &&= ||= ^^= **=`
+* `->`
+* `== != is (not is) !is < <= > >= !<>= !<> <> <>= !> !>= !< !<= in (not in) !in`
+* `<< >> <<< >>>`
+* `+ - ~`
+* `* / %`
+* prefix: `- + ! ~`
+* `**`
+* prefix: `& ++ -- *`
+* postfix: `. ++ -- () []`
+
+### Literals
+
+```
+'string literal'
+"other string literal"
+c'x'  # char literal
+# number literals as in C++
+# with ' as digit separator
+('tuple', 'literal', 7)
+['array', 'literal', 'seven']
+# range literal [1, 5)
+1..5
+# bool literal
+true, false
+# void literal
+none
+# pointer literal
+null
+```
+
+### Lambda
+```
+id -> expr
+(a, b, c) -> a + b * c
+```
+
+### Other
+```
+# if conditional
+let a = if condition then value else value
+
+# for expression
+let c = [expression for i in source]
+let c = [expression for i in source for j in i where j > 0]
+
+# try expression
+let d = try risky_operation catch Exception then 0 catch Exception2 then 1
+```
 
 ## Testing and debugging
