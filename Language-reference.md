@@ -17,6 +17,19 @@
 
 ## Global definitions
 
+### Imports
+
+```
+import foo
+import bar.baz
+```
+
+### Aliases
+
+```
+use foo = bar.baz
+```
+
 ### Name spaces
 ```
 namespace foo
@@ -25,7 +38,9 @@ namespace foo
 namespace foo.bar
   pass
 ```
-  
+
+Default use of selected namespace is done by ` use foo.bar`
+
 ### Classes
 ```
 class Foo (Bar, IBaz)
@@ -117,3 +132,75 @@ class Stack[T : type T]
 ```
 
 Template parameter looks like this: `[matches : declarations where conditions]`
+
+## Local definitions
+
+### Variables
+
+```
+let a -> int = 7
+let b -> int
+let c = 9
+```
+
+### Functions
+
+```
+let f(int x, int y) -> int
+  print x
+  return y
+
+let g(int x, int y) = x + y
+```
+
+Functions can use sumbols from parent functions.
+
+```
+def a(int x)
+  # default action is to put reference (address) into local function
+  # but then we must remember about bad things that may happen after returning such function
+  let b(int y) = (x < y)
+  b(3)   # if 3 is greater then x
+  # but we can implictly make copy of external variables
+  let c(int y)[x] = (x < y)
+  # of course c is easly and safely returnable
+  return c
+```
+
+### Properties
+
+Works like global properties with assumptions of local functions.
+
+```
+let foo
+  get, return a
+  set, a = value
+
+let foo2 from a, get set
+
+#this is not a property, but variable! - remember
+let foo3 = a
+```
+
+### Classes and interfaces
+
+Defined like usual classes and interfaces.
+
+Classes methods can reference parent function symbols.
+
+```
+def a(int x)
+  class K
+    var _p
+    cue init(), this._p = x
+    def prnt(), print this._p
+  let c = K()
+  # prints the value of x
+  c.prnt()
+```
+
+### Templates
+
+Should I allow local template definitions?  
+If so, where should be specializations of template concretized? Just after template definition or on demand?
+
