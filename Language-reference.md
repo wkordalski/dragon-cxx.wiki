@@ -109,7 +109,7 @@ def range(int a, int b)
 
 For pure abstract generators, the generator must return `UniquePointer[IGenerator[U]]`
 
-## Properties
+### Properties
 
 ```
 def foo -> int
@@ -122,7 +122,7 @@ def foo2 from bar, get set
 def foo3 = bar
 ```
 
-## Events
+### Events
 
 There's no standart event mechanism. Simply use variables.
 
