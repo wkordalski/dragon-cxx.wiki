@@ -409,3 +409,9 @@ let d = try risky_operation catch Exception then 0 catch Exception2 then 1
 ```
 
 ## Testing and debugging
+
+## Garbage collection
+
+Dragon will have optional GC managed objects.
+
+The GC implementation is not planned right now.
