@@ -408,10 +408,41 @@ let c = [expression for i in source for j in i where j > 0]
 let d = try risky_operation catch Exception then 0 catch Exception2 then 1
 ```
 
+## Values and types
+
+Built-in types:
+* `UInt[N]` - integral type (unsigned)
+* `Int[N]` - integral type (signed)
+* `Float[N]` - floating point number
+* `Vector[T, N]` - vector of values (for SIMD operations)
+* `Array[T, N...]` - array of values
+* `Tuple[T...]` - tuple of values
+* `Bool` - has two values: true, false
+* `Void` - has one value: none
+* `Code[R, A...]` - pointer to code
+* `Range[T]` - represents a range (used in for loops and in array slicing)
+* `Reference[T]` - represents a not-managed refernce
+* `Managed[T]` - represents a managed reference
+
+Some shortcuts:
+* `UInt123` <=> `UInt[123]`
+* `Int234` <=> `Int[234]`
+* `int` <=> `Int[32]`
+* `uint` <=> `UInt[32]`
+* `Float80` <=> `Float[80]`
+* `float` <=> `Float[32]`
+* `double` <=> `Float[64]`
+* `T[N...]` <=> `Array[T,N...]`
+* `(T, U, V)` <=> `Tuple[T, U, V]`
+* `bool` <=> `Bool`
+* `void` <=> `Void`
+* `T*` <=> `Reference[T]`
+* `T^` <=> `Managed[T]`
+
 ## Testing and debugging
 
 ## Garbage collection
 
 Dragon will have optional GC managed objects.
 
-The GC implementation is not planned right now.
+Managed reference would have type: `Managed[T]`
