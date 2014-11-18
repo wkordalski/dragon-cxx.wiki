@@ -9,7 +9,7 @@
 
 ## Naming and visibility
 
-| Identifier | Description
+| Identifier | Description                      |
 |:----------:|----------------------------------|
 | `name`     | is defaultly public              |
 | `_name`    | is defaultly protected internal  |
@@ -425,19 +425,22 @@ Built-in types:
 * `Managed[T]` - represents a managed reference
 
 Some shortcuts:
-* `UInt123` <=> `UInt[123]`
-* `Int234` <=> `Int[234]`
-* `int` <=> `Int[32]`
-* `uint` <=> `UInt[32]`
-* `Float80` <=> `Float[80]`
-* `float` <=> `Float[32]`
-* `double` <=> `Float[64]`
-* `T[N...]` <=> `Array[T,N...]`
-* `(T, U, V)` <=> `Tuple[T, U, V]`
-* `bool` <=> `Bool`
-* `void` <=> `Void`
-* `T*` <=> `Reference[T]`
-* `T^` <=> `Managed[T]`
+ 
+| Expression  | Meaning          |
+|:-----------:|:----------------:|
+|`UInt123`    | `UInt[123]`      |
+| `Int234`    | `Int[234]`       |
+| `int`       | `Int[32]`        |
+| `uint`      | `UInt[32]`       |
+| `Float80`   | `Float[80]`      |
+| `float`     | `Float[32]`      |
+| `double`    | `Float[64]`      |
+| `T[N...]`   | `Array[T,N...]`  |
+| `(T, U, V)` | `Tuple[T, U, V]` |
+| `bool`      | `Bool`           |
+| `void`      | `Void`           |
+| `T*`        | `Reference[T]`   |
+| `T^`        | `Managed[T]`     |
 
 ## Testing and debugging
 
