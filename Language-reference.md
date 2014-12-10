@@ -5,6 +5,9 @@
 /* multi
    line
    comment */
+/# nested comment
+  /# like this #/
+  still comment #/
 ```
 
 ## Naming and visibility
@@ -66,11 +69,11 @@ Default use of selected namespace is done by ` use foo.bar`
 class Foo (Bar, IBaz)
   # fields
   var a = 7
-  var b -> int
-  var c -> int = 9
+  var b : int
+  var c : int = 9
 
   # special functions (ctors, dtors, operators, casts)
-  cue init (int b)
+  cue init (b : int)
     this.b = b
   
   cue finalize()
@@ -107,20 +110,20 @@ Adding `@Flags` attributte converts enum to flag, (2**k) are used for values.
 
 ```
 var a = 7
-var b -> int
-var c -> int = 9
+var b : int
+var c : int = 9
 ```
 
 ### Functions
 
 ```
-def foo(int bar, int baz)
+def foo(bar : int, baz : int)
   print bar
   return baz
 
-def foo2(int bar, int baz) = bar + baz
+def foo2(bar : int, baz : int) = bar + baz
 
-def foo3(int bar, int baz) -> int
+def foo3(bar : int, baz : int) -> int
   return bar + baz
 ```
 
@@ -128,19 +131,20 @@ If function use  `yield` keyword to return result, it becomes a generator.
 Generators return an instance of type `UniquePointer[T]`, where fullfiled is `Generator[T, U]` and `U` is type returning by generator.
 
 ```
-def range(int a, int b)
+def range(a : int, b : int)
   let i = a
   while i < b
     yield i
     i++
 ```
 
-For pure abstract generators, the generator must return `UniquePointer[IGenerator[U]]`
+For pure abstract generators, the generator must return `Unique[IGenerator[U]]`
+It is a non-copyable pointer.
 
 ### Properties
 
 ```
-def foo -> int
+def foo : int
   get, return bar
   set, bar = value
 
@@ -152,18 +156,18 @@ def foo3 = bar
 
 ### Events
 
-There's no standart event mechanism. Simply use variables.
+There's no standard event mechanism. Simply use variables.
 
 To block calling `operator ()` from public, mark this variable with `@Event` atributte.
 
-### Templates
+### Templates (TODO)
 
 Most of declarations (all except namespaces) can be in template form.
 
 ```
-def square[type T where Arithmetic(T)] (T a) = a * a
+def square[T : type :: Arithmetic(T)] (T a) = a * a
 
-class Stack[T : type T]
+class Stack[T :: T : type]
   var _els = LinkedList[T]()
   def empty = (_els.length == 0)
   def push(T a), _els.push_front(a)
@@ -175,40 +179,40 @@ class Stack[T : type T]
     else _els.pop_front()
 ```
 
-Template parameter looks like this: `[matches : declarations where conditions]`
+Template parameter looks like this: `[matches :: declarations :: conditions]`
 
 ## Local definitions
 
 ### Variables
 
 ```
-let a -> int = 7
-let b -> int
+let a : int = 7
+let b : int
 let c = 9
 ```
 
 ### Functions
 
 ```
-let f(int x, int y) -> int
+let f(x : int, y : int) -> int
   print x
   return y
 
-let g(int x, int y) = x + y
+let g(x : int, y : int) = x + y
 ```
 
-Functions can use sumbols from parent functions.
+Functions can use symbols from parent functions.
 
 ```
-def a(int x)
+def a(x : int)
   # default action is to put reference (address) into local function
   # but then we must remember about bad things that may happen
   # after returning such function
-  let b(int y) = (x < y)
+  let b(y : int) = (x < y)
   b(3)   # if 3 is greater then x
-  # but we can implictly make copy of external variables
-  let c(int y)[x] = (x < y)
-  # of course c is easly and safely returnable
+  # but we can implicitly make copy of external variables
+  let c(y : int)[x] = (x < y)
+  # of course c is easily and safely returnable
   return c
 ```
 
@@ -223,7 +227,7 @@ let foo
 
 let foo2 from a, get set
 
-#this is not a property, but variable! - remember
+# this is not a property, but variable! - remember
 let foo3 = a
 ```
 
@@ -234,9 +238,9 @@ Defined like usual classes and interfaces.
 Classes methods can reference parent function symbols.
 
 ```
-def a(int x)
+def a(x : int)
   class K
-    var _p
+    var _p : int
     cue init(), this._p = x
     def prnt(), print this._p
   let c = K()
@@ -251,7 +255,7 @@ Enums are defined as in global scope.
 ### Templates
 
 Should I allow local template definitions?  
-If so, where should be specializations of template concretized? Just after template definition or on demand?
+If so, where should be specializations of template concertized? Just after template definition or on demand?
 
 ## Statements
 
@@ -317,7 +321,7 @@ Exception is catched with `try` statement
 ```
 try
   statements
-except Reference[Exception1] v
+except Reference[Exception1]
   statements
 finally
   # statements that are executed even if try fail
@@ -440,7 +444,11 @@ Some shortcuts:
 | `bool`      | `Bool`           |
 | `void`      | `Void`           |
 | `T*`        | `Reference[T]`   |
-| `T^`        | `Managed[T]`     |
+
+Function type: `(T, U, V) -> W` or simply `T -> U` is a function type.
+It accepts also functors, etc.
+
+Code pointer type is `W (T, U, V)`
 
 ## Testing and debugging
 
@@ -448,4 +456,4 @@ Some shortcuts:
 
 Dragon will have optional GC managed objects.
 
-Managed reference would have type: `Managed[T]`
+Managed and unmanaged pointers have the same type.
