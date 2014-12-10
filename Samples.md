@@ -1,8 +1,8 @@
-## Hallo world
+## Hello world
 
 ```
 def main()
-  print 'Hallo world'
+  print 'Hello world'
   return 0
 ```
 
