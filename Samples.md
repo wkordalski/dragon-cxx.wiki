@@ -9,7 +9,7 @@ def main()
 ## Prime checking function
 
 ```
-def is_prime(int x)
+def is_prime(x: int)
   let i = 2
   while i * i < x
     if i % 2 == 0
@@ -19,7 +19,7 @@ def is_prime(int x)
 ## Range function implementation
 
 ```
-def range(int begin, int end, int step = 1)
+def range(begin: int, end: int, step: int = 1)
   while begin < end
     yield begin
     begin += step
