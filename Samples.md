@@ -9,7 +9,7 @@ def main()
 ## Prime checking function
 
 ```
-def is_prime(x: int)
+def is_prime(x: int) -> bool
   let i = 2
   while i * i < x
     if i % 2 == 0
