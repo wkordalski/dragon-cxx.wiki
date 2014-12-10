@@ -128,7 +128,7 @@ def foo3(bar : int, baz : int) -> int
 ```
 
 If function use  `yield` keyword to return result, it becomes a generator.
-Generators return an instance of type `UniquePointer[T]`, where fullfiled is `Generator[T, U]` and `U` is type returning by generator.
+Generators return an instance of type `Unique[T]`, where fullfiled is `Generator[T, U]` and `U` is type returning by generator.
 
 ```
 def range(a : int, b : int)
