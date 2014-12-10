@@ -14,6 +14,7 @@ def is_prime(x: int) -> bool
   while i * i < x
     if x % i == 0
       return false
+    i += 1
   return true
 ```
 ## Range function implementation
