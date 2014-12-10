@@ -393,7 +393,7 @@ none
 null
 ```
 
-`()` is `none`
+`()` is `none`  
 `(x)` is `x`
 
 ### Lambda
@@ -451,9 +451,9 @@ Some shortcuts:
 Function type: `(T, U, V) -> W` or simply `T -> U` is a function type.
 It accepts also functors, etc.
 
-`Tuple[]` is `Void`
-`Tuple[T]` is implicitly convertible to `T`
-`()` is `Void`
+`Tuple[]` is `Void`  
+`Tuple[T]` is implicitly convertible to `T`  
+`()` is `Void`  
 `(T)` is `T`
 
 Code pointer type is `W (T, U, V)`
