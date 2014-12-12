@@ -32,7 +32,7 @@ def loop_forever()
 And to statements.
 ```
 @OpenMP.Parallel(4)
-for i in 0..n
+for i in 0..n-1
   do_sth_with(i)
 ```
 
@@ -383,7 +383,7 @@ c'x'  # char literal
 # with ' as digit separator
 ('tuple', 'literal', 7)
 ['array', 'literal', 'seven']
-# range literal [1, 5)
+# range literal [1, 5]
 1..5
 # bool literal
 true, false
@@ -448,7 +448,7 @@ Some shortcuts:
 | `void`      | `Void`           |
 | `T*`        | `Reference[T]`   |
 
-Function type: `(T, U, V) -> W` or simply `T -> U` is a function type.
+Function type: `(T, U, V) -> W` or simply `T -> U` is a function type - `Function[W, T, U, V]`.
 It accepts also functors, etc.
 
 `Tuple[]` is `Void`  
