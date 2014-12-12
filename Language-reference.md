@@ -32,7 +32,7 @@ def loop_forever()
 And to statements.
 ```
 @OpenMP.Parallel(4)
-for i in 0..n-1
+for i in 0..n
   do_sth_with(i)
 ```
 
@@ -384,7 +384,7 @@ c'x'  # char literal
 # with ' as digit separator
 ('tuple', 'literal', 7)
 ['array', 'literal', 'seven']
-# range literal [1, 5]
+# range literal [1, 5)
 1..5
 # bool literal
 true, false
