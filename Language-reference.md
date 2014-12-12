@@ -374,6 +374,8 @@ will give output: `trace: a = 5 in file.drg in main`
 * prefix: `& ++ -- *`
 * postfix: `. ++ -- () []`
 
+Left part of `->` operator gets high priority expression (like postfix ones)
+
 ### Literals
 
 ```
