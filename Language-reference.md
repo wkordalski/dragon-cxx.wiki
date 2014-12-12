@@ -401,8 +401,9 @@ null
 ```
 id -> expr
 (a, b, c) -> a + b * c
-a -> b -> a + b
 ```
+
+`a -> b -> a + b` is equal to `a -> (b -> a + b)`
 
 ### Other
 ```
