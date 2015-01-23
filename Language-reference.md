@@ -493,6 +493,7 @@ var e : int = *b     # asterisk returns value of pointed memory
 # creates managed integer object
 var f = new managed int(4)
 delete d             # deletes allocated object
+```
 
 ## Testing and debugging
 
