@@ -181,6 +181,18 @@ class Stack[T :: T : type]
 
 Template parameter looks like this: `[matches :: declarations :: conditions]`
 
+Declaration is: `Name : Type` where `Type` is `type` keyword or value type with optional template args.
+
+```
+class Stack[T, C :: T : type, C : type[type]]
+  var _els = C[T]
+  def empty = (_els.length == 0)
+  # TODO
+
+# We can pass template as template parameter
+var s : Stack[int, ArrayList]
+```
+
 ## Local definitions
 
 ### Variables
@@ -463,6 +475,25 @@ It accepts also functors, etc.
 
 Code pointer type is `W (T, U, V)`
 
+## Pointers
+
+```
+var a : int   = 3
+var b : int * = &a   # ampersand returns address of variable
+var c : int * = b
+var d : int * = b
+d <- new int(1)      # set pointer to point specific address
+d = 3
+c == d               # true, because 3 == 3
+c === d              # false, because c and d points to different memory
+b === c              # true, because they point to a
+b <=> c              # false, because b and c are in different memory
+(*b) <=> (*c)        # true, because a <=> a
+var e : int = *b     # asterisk returns value of pointed memory
+# creates managed integer object
+var f = new managed int(4)
+delete d             # deletes allocated object
+
 ## Testing and debugging
 
 ## Garbage collection
@@ -470,3 +501,9 @@ Code pointer type is `W (T, U, V)`
 Dragon will have optional GC managed objects.
 
 Managed and unmanaged pointers have the same type.
+
+Dragon marks pointers in memory in shadow stack and heaps.
+
+GC implementation provides alloc_managed(pointer, function) - to allocate managed objects.
+
+It also provides `GC` class to control garbage collection (enabling, disabling, running).
