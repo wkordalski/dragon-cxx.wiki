@@ -5,6 +5,9 @@ Pointers are marked in shadow stacks/heaps.
 
 Do we want to support weak pointers? Then we should also mark it.
 
+There's no difference between managed and unmanaged object pointer,
+but there will be difference between weak and strong pointers. (if such will exist)
+
 Support from library
 --------------------
 
