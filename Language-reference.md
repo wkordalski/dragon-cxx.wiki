@@ -359,7 +359,7 @@ This code:
 
 ```
 def main()
-  int a = 5
+  var a = 5
   trace a
   return 0
 ```
@@ -386,7 +386,7 @@ will give output: `trace: a = 5 in file.drg in main`
 * prefix: `& ++ -- *`
 * postfix: `. ++ -- () []`
 
-Left part of `->` operator gets high priority expression (like postfix ones)
+Left part of `->` operator gets a special construction (not expression)
 
 ### Literals
 
