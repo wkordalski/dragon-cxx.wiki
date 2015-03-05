@@ -496,15 +496,3 @@ delete d             # deletes allocated object
 ```
 
 ## Testing and debugging
-
-## Garbage collection
-
-Dragon will have optional GC managed objects.
-
-Managed and unmanaged pointers have the same type.
-
-Dragon marks pointers in memory in shadow stack and heaps.
-
-GC implementation provides alloc_managed(pointer, function) - to allocate managed objects.
-
-It also provides `GC` class to control garbage collection (enabling, disabling, running).
