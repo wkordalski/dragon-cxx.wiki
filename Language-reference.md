@@ -320,6 +320,26 @@ for i in [1, 2, 3, 4] where (i%2) == 0
   print i
 ```
 
+### `with` keyword
+
+It is used to declare local variables in some cases.
+
+```
+if k > 0 with k = getSomeInt()
+  print k
+```
+
+```
+while k > 0 with k = getSomeInt()
+  print k
+  k--
+```
+
+```
+for i in T with T = [1,2,3]
+  print i
+```
+
 ### Exception statements
 
 The exceptions are raised with `raise` keyword
