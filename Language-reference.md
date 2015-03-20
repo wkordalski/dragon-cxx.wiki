@@ -518,4 +518,23 @@ var f = new managed int(4)
 delete d             # deletes allocated object
 ```
 
+### Tuples
+
+Casting: `(A,B,C)` is convertible to `(D,E,F)` only when `A` is convertible to `D`, `B` to `E` and `C` to `F`.
+
+### Typing
+
+```
+var pi : const double = 3.1415
+var a = 3
+var pt : int * = &a
+```
+
+* `pi` has type `const double &`
+* `3.1415` has type `const double`
+* `a` has type `int &`
+* `3` has type `const int`
+* `&a` has type `int *`
+* `pt` has type `int * &`
+
 ## Testing and debugging
