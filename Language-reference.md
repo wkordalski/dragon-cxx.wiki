@@ -528,6 +528,12 @@ Casting: `(A,B,C)` is convertible to `(D,E,F)` only when `A` is convertible to `
 var pi : const double = 3.1415
 var a = 3
 var pt : int * = &a
+
+def f(x : double) -> double
+  return 2 * x
+
+def g(x : double &)
+  x *= 2
 ```
 
 * `pi` has type `const double &`
@@ -536,5 +542,8 @@ var pt : int * = &a
 * `3` has type `const int`
 * `&a` has type `int *`
 * `pt` has type `int * &`
+* `x` inside `f` function has type `double &`
+* `f(3)` has type `double`
+* `x` inside `g` function has type `double & &`
 
 ## Testing and debugging
