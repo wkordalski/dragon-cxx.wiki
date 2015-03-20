@@ -463,37 +463,40 @@ Built-in types:
 * `Tuple[T...]` - tuple of values
 * `Bool` - has two values: true, false
 * `Void` - has one value: none
-* `Code[R, A...]` - pointer to code
+* `Code[R, A...]` - pointer to code (function getting A... and returning R)
 * `Range[T]` - represents a range (used in for loops and in array slicing)
-* `Reference[T]` - represents a not-managed refernce
-* `Managed[T]` - represents a managed reference
+* `Pointer[T]` - represents a pointer
+* `Reference[T]` - represents a reference (it is const by default)
 
 Some shortcuts:
  
-| Expression  | Meaning          |
-|:-----------:|:----------------:|
-|`UInt123`    | `UInt[123]`      |
-| `Int234`    | `Int[234]`       |
-| `int`       | `Int[32]`        |
-| `uint`      | `UInt[32]`       |
-| `Float80`   | `Float[80]`      |
-| `float`     | `Float[32]`      |
-| `double`    | `Float[64]`      |
-| `T[N...]`   | `Array[T,N...]`  |
-| `(T, U, V)` | `Tuple[T, U, V]` |
-| `bool`      | `Bool`           |
-| `void`      | `Void`           |
-| `T*`        | `Reference[T]`   |
+| Expression  | Meaning            |
+|:-----------:|:------------------:|
+| `int`       | `Int[32]`          |
+| `uint`      | `UInt[32]`         |
+| `byte`      | `UInt[8]`          |
+| `float`     | `Float[32]`        |
+| `double`    | `Float[64]`        |
+| `T[N...]`   | `Array[T,N...]`    |
+| `(T, U, V)` | `Tuple[T, U, V]`   |
+| `bool`      | `Bool`             |
+| `void`      | `Void`             |
+| `T*`        | `Pointer[T]`       |
+| `T const *` | `const Pointer[T]` |
+| `T&`        | `Reference[T]`     |
 
 Function type: `(T, U, V) -> W` or simply `T -> U` is a function type - `Function[W, T, U, V]`.
 It accepts also functors, etc.
+
+`Int[N]` is equal to `IntN` for some specific N (8, 16, 32, 64, 128, 256)
+Same for `UInt[N]` and `Float[N]` type.
+
+There should be also some character types implemented (TODO).
 
 `Tuple[]` is `Void`  
 `Tuple[T]` is implicitly convertible to `T`  
 `()` is `Void`  
 `(T)` is `T`
-
-Code pointer type is `W (T, U, V)`
 
 ## Pointers
 
