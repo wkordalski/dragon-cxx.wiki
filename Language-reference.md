@@ -546,4 +546,19 @@ def g(x : double &)
 * `f(3)` has type `double`
 * `x` inside `g` function has type `double & &`
 
+### Type casting
+
+Implicit casting table:
+
+| From              | To                      |
+|:-----------------:|:-----------------------:|
+| `A`               | `const A`               |
+| `const A`         |                         |
+| `A&`              | `A`, `const A&`         |
+| `const A&`        | `const A`               |
+| `A*`              | `const A*`, `A const *` |
+| `const A*`        | `const A const *`       |
+| `A const *`       | `const A const *`, `A&` |
+| `const A const *` | `const A&`              |
+
 ## Testing and debugging
