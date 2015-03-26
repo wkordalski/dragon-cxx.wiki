@@ -189,21 +189,26 @@ You can write your own delegation types.
 Most of declarations (all except namespaces) can be in template form.
 
 ```
-def square[T : type :: Arithmetic(T)] (T a) = a * a
+def square[T : type where Arithmetic(T)] (T a) = a * a
 
-class Stack[T :: T : type]
+class Stack[T with T : type]
   var _els = LinkedList[T]()
-  def empty = (_els.length == 0)
-  def push(T a), _els.push_front(a)
+
+  get empty = (_els.length == 0)
+
+  def push(T a)
+    _els.push_front(a)
+
   def top()
-    if this.empty, raise SomeException()
+    if empty then raise SomeException()
     else return _els.front
+
   def pop()
-    if this.empty, raise SomeException()
+    if empty then raise SomeException()
     else _els.pop_front()
 ```
 
-Template parameter looks like this: `[matches :: declarations :: conditions]`
+Template parameter looks like this: `[matches with declarations where conditions]`
 
 Declaration is: `Name : Type` where `Type` is `type` keyword or value type with optional template args.
 
