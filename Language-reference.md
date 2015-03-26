@@ -134,6 +134,18 @@ var b : int
 var c : int = 9
 ```
 
+You can declare variable typed with some constant type:
+```
+var pi : const double = 3.1415
+
+# or shorter:
+const e = 2.7182
+
+# attn:
+const golden_ratio : double = 1.6180
+# it is still constant! and golden_ratio has type const double &
+```
+
 ### Functions
 
 ```
