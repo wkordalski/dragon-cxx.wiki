@@ -92,6 +92,24 @@ interface IFoo (IBar)
   pass
 ```
 
+### Mixins
+```
+mixin SomeMixin (SomeBaseClass, IBar, OtherMixin)
+  var some : T
+  var definitions = 3
+  def f(x : double) = definitions * x + something
+  
+  # shadowed from class that the mixin will be applied
+  shadow
+  var something : int
+```
+
+### Concepts
+```
+concept SomeConcept (OtherConcept, ConceptToBeFullfiled)
+  # requirements in some form...
+```
+
 ### Enumerations
 ```
 enum Foo
