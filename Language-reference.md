@@ -18,6 +18,8 @@
 | `_name`    | is defaultly protected internal  |
 | `__name`   | is defaultly private internal    |
 
+There are keywords: `public`, `protected` and `private` to specify visibility.
+
 ## Atributtes
 
 Every small unit (node in AST) can have an atributte.
@@ -144,21 +146,25 @@ It is a non-copyable pointer.
 ### Properties
 
 ```
-def foo : int
+pro foo : int
   get, return bar
   set, bar = value
 
-def foo2 from bar, get set
-
-# getter only
-def foo3 = bar
+pro foo2 from bar
+get foo3 from bar  # getter only
+set foo4 : int     # setter only
+  bar = value
 ```
 
 ### Events
 
-There's no standard event mechanism. Simply use variables.
+Variables declared with `event` has blocked call operator from public.
 
-To block calling `operator ()` from public, mark this variable with `@Event` atributte.
+```
+event onMouseMove : (int,int)->()
+```
+
+You can write your own delegation types.
 
 ### Templates (TODO)
 
