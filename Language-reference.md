@@ -177,8 +177,8 @@ It is a non-copyable pointer.
 
 ```
 pro foo : int
-  get, return bar
-  set, bar = value
+  get return bar
+  set bar = value
 
 pro foo2 from bar
 get foo3 from bar  # getter only
@@ -196,7 +196,7 @@ event onMouseMove : (int,int)->()
 
 You can write your own delegation types.
 
-### Templates (TODO)
+### Templates
 
 Most of declarations (all except namespaces) can be in template form.
 
@@ -225,7 +225,7 @@ Template parameter looks like this: `[matches with declarations where conditions
 Declaration is: `Name : Type` where `Type` is `type` keyword or value type with optional template args.
 
 ```
-class Stack[T, C :: T : type, C : type[type]]
+class Stack[T, C with T : type, C : type[type]]
   var _els = C[T]
   def empty = (_els.length == 0)
   # TODO
