@@ -326,9 +326,9 @@ elif condition
 else
   statements
 
-if condition, statement
-elif condition, statement
-else, statement
+if condition then statement
+elif condition then statement
+else statement
 ```
 
 ### For-loop statement
@@ -337,12 +337,12 @@ else, statement
 for int variable in iterable
   statements
 
-for int variable in iterable, statements
+for int variable in iterable then statements
 
 for variable in iterable
   statements
 
-for variable in iterable, statements
+for variable in iterable then statements
 ```
 
 You can add `else` statement after `for` statement. It will run if `for` statement wasn't stopped with `break`.
@@ -350,7 +350,7 @@ You can add `else` statement after `for` statement. It will run if `for` stateme
 ```
 for i in [1, 3, 5]
   if (i%2) == 0, break
-else, print "All numbers are odd"
+else print "All numbers are odd"
 ```
 
 You can also filter for with a condition.
