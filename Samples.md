@@ -1,8 +1,12 @@
 ## Hello world
 
 ```
+import Core  # Core is a library
+use Core     # Core is a namespace
+
 def main()
-  print 'Hello world'
+  # Console is in Core namespace
+  Console.write('Hello world')
   return 0
 ```
 
@@ -22,6 +26,6 @@ def is_prime(x: int) -> bool
 ```
 def range(begin: int, end: int, step: int = 1)
   while begin < end
-    yield begin
+    yield begin     # yield is like return but only pauses execution
     begin += step
 ```
