@@ -490,7 +490,7 @@ let c = [expression for i in source]
 let c = [expression for i in source for j in i where j > 0]
 
 # try expression
-let d = try risky_operation catch Exception then 0 catch Exception2 then 1
+let d = try risky_operation except Exception then 0 except Exception2 then 1
 ```
 
 ## Values and types
